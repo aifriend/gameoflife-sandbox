@@ -38,7 +38,6 @@ import numpy as np
 
 from gameoflife.engine import LifeBoard
 
-
 # 4 directional gliders (phase 0). The shape is the same; the orientation
 # is the difference. Direction names refer to where the glider TRAVELS.
 GLIDER_SE = np.array([

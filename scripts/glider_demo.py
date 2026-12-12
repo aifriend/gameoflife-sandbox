@@ -50,12 +50,12 @@ def main(argv=None):
         if args.pygame:
             run_pygame(board, title=title)
         else:
-            print(f"\nGeneration 0  (active area shown)")
+            print("\nGeneration 0  (active area shown)")
             print(render_active(board.grid))
             board.tick(args.steps)
             print(f"\nGeneration {board.generation}  pop={board.population}")
             print(render_active(board.grid))
-            print(f"\n(use --pygame for the interactive viewer)")
+            print("\n(use --pygame for the interactive viewer)")
 
     return 0
 

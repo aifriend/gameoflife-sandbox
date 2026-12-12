@@ -12,8 +12,6 @@ import argparse
 import sys
 from pathlib import Path
 
-import numpy as np
-
 from gameoflife import LifeBoard, PatternLibrary, load_rle
 from gameoflife.analysis import detect_period, population
 from gameoflife.visualize import render_ascii

@@ -2,9 +2,8 @@
 import numpy as np
 import pytest
 
-from gameoflife import LifeBoard, Pattern, PatternLibrary, load_rle_string, save_rle
+from gameoflife import LifeBoard, PatternLibrary, load_rle_string, save_rle
 from gameoflife.analysis import detect_period
-from gameoflife.patterns import load_rle
 
 
 def test_rle_glider_parses():

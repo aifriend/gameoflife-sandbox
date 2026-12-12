@@ -34,7 +34,7 @@ def test_analyze_pattern_glider(capsys):
 
 
 def test_analyze_pattern_unknown_name_fails():
-    with pytest.raises(Exception):
+    with pytest.raises(KeyError):
         _load("analyze_pattern").main(["definitely_not_a_pattern"])
 
 

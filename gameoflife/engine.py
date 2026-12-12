@@ -17,8 +17,9 @@ Custom rules: B/S notation. Default is Conway's B3/S23.
 """
 from __future__ import annotations
 
+from collections.abc import Iterable, Iterator
 from dataclasses import dataclass
-from typing import Any, Iterable, Iterator, Tuple
+from typing import Any, Tuple
 
 import numpy as np
 
@@ -151,19 +152,19 @@ class LifeBoard:
     # ---------------------- constructors -----------------------------
 
     @classmethod
-    def empty(cls, rows: int, cols: int, **kwargs) -> "LifeBoard":
+    def empty(cls, rows: int, cols: int, **kwargs) -> LifeBoard:
         return cls(grid=np.zeros((rows, cols), dtype=np.uint8), **kwargs)
 
     @classmethod
     def random(cls, rows: int, cols: int, density: float = 0.3,
-               seed: int | None = None, **kwargs) -> "LifeBoard":
+               seed: int | None = None, **kwargs) -> LifeBoard:
         rng = np.random.default_rng(seed)
         grid = (rng.random((rows, cols)) < density).astype(np.uint8)
         return cls(grid=grid, **kwargs)
 
     @classmethod
     def from_pattern(cls, pattern: Any, rows: int = 0, cols: int = 0,
-                     center: bool = True, **kwargs) -> "LifeBoard":
+                     center: bool = True, **kwargs) -> LifeBoard:
         """Place `pattern` on a board of size (rows, cols). If rows/cols are
         zero, the board is sized with a 5x margin around the pattern.
 
@@ -225,7 +226,7 @@ class LifeBoard:
 
     # ---------------------- evolution -----------------------------
 
-    def tick(self, n: int = 1) -> "LifeBoard":
+    def tick(self, n: int = 1) -> LifeBoard:
         """Advance n generations IN PLACE. Returns self for chaining.
 
         Re-parses `self.rule` once per call, so mutating `.rule` between
@@ -237,7 +238,7 @@ class LifeBoard:
             self.generation += 1
         return self
 
-    def copy(self) -> "LifeBoard":
+    def copy(self) -> LifeBoard:
         return LifeBoard(grid=self.grid.copy(), rule=self.rule,
                          boundary=self.boundary, generation=self.generation)
 

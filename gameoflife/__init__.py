@@ -15,14 +15,6 @@ Public API:
     density          — live-cell fraction
     hash_grid        — translation-invariant grid hash
 """
-from gameoflife.engine import LifeBoard, step, simulate
-from gameoflife.patterns import (
-    Pattern,
-    load_rle,
-    load_rle_string,
-    save_rle,
-    PatternLibrary,
-)
 from gameoflife.analysis import (
     bounding_box,
     center_of_mass,
@@ -30,6 +22,14 @@ from gameoflife.analysis import (
     detect_period,
     hash_grid,
     population,
+)
+from gameoflife.engine import LifeBoard, simulate, step
+from gameoflife.patterns import (
+    Pattern,
+    PatternLibrary,
+    load_rle,
+    load_rle_string,
+    save_rle,
 )
 
 __version__ = "0.2.0"

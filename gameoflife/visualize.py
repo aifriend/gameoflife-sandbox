@@ -22,7 +22,6 @@ import numpy as np
 
 from gameoflife.engine import LifeBoard
 
-
 # ===================================================================== pygame
 
 
@@ -134,7 +133,7 @@ def animate_matplotlib(board: LifeBoard,
     .mp4 / .gif (extension determines writer).
     """
     import matplotlib.pyplot as plt
-    from matplotlib.animation import FuncAnimation, PillowWriter, FFMpegWriter
+    from matplotlib.animation import FFMpegWriter, FuncAnimation, PillowWriter
 
     fig, ax = plt.subplots(figsize=(8, 8 * board.shape[0] / board.shape[1]))
     img = ax.imshow(board.grid, cmap=cmap, vmin=0, vmax=1, interpolation="nearest")

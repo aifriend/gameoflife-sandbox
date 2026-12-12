@@ -59,3 +59,16 @@ exclude = ["tests*", "scripts*", "patterns*", "docs*"]
 testpaths = ["tests"]
 python_files = ["test_*.py"]
 addopts = "-v"
+
+[tool.ruff]
+target-version = "py39"
+line-length = 100
+extend-exclude = [".venv"]
+
+[tool.ruff.lint]
+select = ["E4", "E7", "E9", "F", "I", "B", "UP"]
+ignore = [
+    "UP006",  # TODO: debt, 7 occurrences (typing.List/Tuple -> builtins; needs py39 runtime check per file)
+    "UP035",  # TODO: debt, 4 occurrences (deprecated typing imports, same cleanup as UP006)
+    "UP045",  # TODO: debt, 11 occurrences (Optional[X] -> X | None; needs `from __future__ import annotations` on 3.9)
+]
